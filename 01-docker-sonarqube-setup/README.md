@@ -8,17 +8,17 @@ Thư mục này hướng dẫn chi tiết cách dựng **SonarQube Server** trê
 
 ```mermaid
 flowchart TD
-    subgraph Host Machine (Máy tính cá nhân)
-        A[Source Code Dự án] --> B[sonar-project.properties]
+    subgraph HOST["Host Machine (Máy tính cá nhân)"]
+        A["Source Code Dự án"] --> B["sonar-project.properties"]
         
-        subgraph Docker Engine
-            C[Container: sonarqube_local\nPort: 9000]
-            D[Container tạm: sonarsource/sonar-scanner-cli]
+        subgraph DOCKER["Docker Engine"]
+            C["Container: sonarqube_local<br/>Port: 9000"]
+            D["Container tạm: sonarsource/sonar-scanner-cli"]
         end
         
-        A -- Mount Volume /usr/src --> D
-        D -- Gửi kết quả phân tích qua host.docker.internal:9000 --> C
-        E[Trình duyệt Web: http://localhost:9000] -- Xem báo cáo --> C
+        A -->|"Mount Volume /usr/src"| D
+        D -->|"Gửi kết quả phân tích qua host.docker.internal:9000"| C
+        E["Trình duyệt Web: http://localhost:9000"] -->|"Xem báo cáo"| C
     end
 ```
 

@@ -8,14 +8,14 @@ Thư mục này hướng dẫn cách tích hợp **SonarQube / SonarCloud** tự
 
 ```mermaid
 flowchart TD
-    A[Developer Push Code / Mở PR] --> B[GitHub Actions Runner]
-    B --> C[Step 1: Checkout Code with fetch-depth: 0]
-    C --> D[Step 2: Run SonarScanner Action]
-    D -- Gửi AST & Metrics --> E[SonarQube Server / SonarCloud]
-    E -- Đánh giá Quality Gate --> F[Step 3: Quality Gate Check Action]
+    A["Developer Push Code / Mở PR"] --> B["GitHub Actions Runner"]
+    B --> C["Step 1: Checkout Code with fetch-depth: 0"]
+    C --> D["Step 2: Run SonarScanner Action"]
+    D -->|"Gửi AST & Metrics"| E["SonarQube Server / SonarCloud"]
+    E -->|"Đánh giá Quality Gate"| F["Step 3: Quality Gate Check Action"]
     
-    F -- Quality Gate PASSED --> G[🟢 Pipeline PASS\nCho phép Merge PR]
-    F -- Quality Gate FAILED --> H[🔴 Pipeline FAIL\nChặn Merge PR & Cảnh báo Dev]
+    F -->|"Quality Gate PASSED"| G["🟢 Pipeline PASS<br/>Cho phép Merge PR"]
+    F -->|"Quality Gate FAILED"| H["🔴 Pipeline FAIL<br/>Chặn Merge PR & Cảnh báo Dev"]
 ```
 
 ---
