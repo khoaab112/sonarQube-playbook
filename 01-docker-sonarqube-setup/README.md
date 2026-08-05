@@ -58,13 +58,18 @@ docker ps --filter "name=sonarqube_local"
 4. Lấy đoạn token vừa tạo (ví dụ: `sqa_xxxxxxxxxxxxxxxxxxxxxxxx`).
 
 ### Bước 2: Tạo file `sonar-project.properties`
-Copy file `sonar-project.properties.example` vào thư mục gốc dự án cần quét và chỉnh sửa thông tin phù hợp.
+File mẫu `sonar-project.properties.example` đã được chuẩn bị sẵn trong thư mục `01-docker-sonarqube-setup/` của repo này.
+1. Copy file `sonar-project.properties.example` sang **thư mục gốc của dự án mã nguồn cần quét**.
+2. Đổi tên file thành `sonar-project.properties`.
+3. Mở file và điều chỉnh các thuộc tính phù hợp với dự án (như `sonar.projectKey`, `sonar.projectName`, `sonar.sources`,...).
 
 ### Bước 3: Lệnh quét qua Docker
 
-#### Trên Windows (PowerShell):
-> ⚠️ **LƯU Ý QUAN TRỌNG:** Phải bọc các tham số `-D` trong dấu ngoặc kép `""` để tránh lỗi PowerShell hiểu sai cú pháp.
+> ⚠️ **LƯU Ý QUAN TRỌNG:**
+> - Bạn cần thay `YOUR_GENERATED_TOKEN` trong câu lệnh dưới đây bằng **Token thực tế** bạn đã sinh ra và copy ở **Bước 1** (ví dụ: `sqa_1234567890abcdef...`).
+> - Trên Windows (PowerShell), phải bọc các tham số `-D` trong dấu ngoặc kép `""` để tránh lỗi PowerShell hiểu sai cú pháp.
 
+#### Trên Windows (PowerShell):
 ```powershell
 docker run --rm -v "${PWD}:/usr/src" sonarsource/sonar-scanner-cli "-Dsonar.host.url=http://host.docker.internal:9000" "-Dsonar.token=YOUR_GENERATED_TOKEN"
 ```
