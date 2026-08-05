@@ -1,0 +1,21 @@
+# -------------------------------------------------------------
+# CẤU HÌNH SONARQUBE MẪU (sonar-project.properties)
+# Đặt file này ở thư mục gốc (root) của dự án cần quét.
+# -------------------------------------------------------------
+
+# Key duy nhất đại diện cho dự án (không chứa khoảng trắng)
+sonar.projectKey=my-app-key
+sonar.projectName=My Application Name
+sonar.projectVersion=1.0
+
+# Các thư mục chứa mã nguồn cần phân tích (phân cách bằng dấu phẩy)
+sonar.sources=src,app,routes,config
+
+# Thư mục chứa Unit Test (nếu có)
+# sonar.tests=tests
+
+# Bỏ qua các thư mục thư viện, cache, file tĩnh không cần quét
+sonar.exclusions=**/node_modules/**,**/vendor/**,**/dist/**,**/build/**,**/storage/**,**/public/**
+
+# Định dạng bảng mã nguồn
+sonar.sourceEncoding=UTF-8

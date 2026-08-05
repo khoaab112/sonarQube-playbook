@@ -1,0 +1,34 @@
+name: SonarQube Code Analysis & Quality Gate
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+
+jobs:
+  sonarqube_scan:
+    name: SonarQube Code Analysis
+    runs-on: ubuntu-latest
+
+    steps:
+      # Bước 1: Checkout nguồn mã với độ sâu 0 (Bắt buộc để SonarQube thực hiện Git Blame)
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Bước 2: Chạy SonarScanner Action
+      - name: Run SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v3.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }} # Đổi thành 'https://sonarcloud.io' nếu dùng SonarCloud
+
+      # Bước 3: Kiểm tra Quality Gate (Đánh FAIL Pipeline nếu không đạt chất lượng)
+      - name: SonarQube Quality Gate Check
+        uses: SonarSource/sonarqube-quality-gate-action@v1.1.0
+        timeout-minutes: 5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
